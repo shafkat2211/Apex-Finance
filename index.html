@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexFinance | Premium Financial Calculator Suite</title>
+  <meta name="description" content="Feature-rich, high-performance financial calculators with interactive charts and export options. Calculate Compound Interest, Loans, Mortgage Amortization, Retirement FIRE targets, Investment ROI/CAGR, and Salary Taxes.">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- Chart.js for visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation (Desktop) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <i data-lucide="trending-up"></i>
+        </div>
+        <span class="brand-name">ApexFinance</span>
+      </div>
+      
+      <nav class="nav-menu">
+        <li>
+          <a class="nav-item active" data-target="compound-panel" id="nav-compound">
+            <i data-lucide="percent"></i>
+            <span>Compound Interest</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-target="loan-panel" id="nav-loan">
+            <i data-lucide="home"></i>
+            <span>Loan & Mortgage</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-target="retirement-panel" id="nav-retirement">
+            <i data-lucide="flame"></i>
+            <span>Retirement & FIRE</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-target="roi-panel" id="nav-roi">
+            <i data-lucide="bar-chart-2"></i>
+            <span>Investment ROI & CAGR</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-target="tax-panel" id="nav-tax">
+            <i data-lucide="receipt"></i>
+            <span>Salary & Tax</span>
+          </a>
+        </li>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle light/dark theme">
+          <i data-lucide="moon" id="theme-icon"></i>
+          <span id="theme-text">Dark Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Bar (Bottom) -->
+    <nav class="mobile-nav">
+      <a class="mobile-nav-item active" data-target="compound-panel" id="mob-compound">
+        <i data-lucide="percent"></i>
+        <span>Compound</span>
+      </a>
+      <a class="mobile-nav-item" data-target="loan-panel" id="mob-loan">
+        <i data-lucide="home"></i>
+        <span>Loan</span>
+      </a>
+      <a class="mobile-nav-item" data-target="retirement-panel" id="mob-retirement">
+        <i data-lucide="flame"></i>
+        <span>FIRE</span>
+      </a>
+      <a class="mobile-nav-item" data-target="roi-panel" id="mob-roi">
+        <i data-lucide="bar-chart-2"></i>
+        <span>ROI</span>
+      </a>
+      <a class="mobile-nav-item" data-target="tax-panel" id="mob-tax">
+        <i data-lucide="receipt"></i>
+        <span>Tax</span>
+      </a>
+    </nav>
+
+    <!-- Main Content Panel Wrapper -->
+    <main class="main-content">
+      
+      <!-- Top Title Bar -->
+      <header class="dashboard-header">
+        <div class="dashboard-title">
+          <h1 id="page-title">Compound Interest</h1>
+          <p id="page-subtitle">Project the growth of your investments over time with regular monthly additions.</p>
+        </div>
+      </header>
+
+      <!-- Panel 1: Compound Interest -->
+      <section id="compound-panel" class="calculator-panel active">
+        <!-- Input Form Card -->
+        <div class="glass-card input-section">
+          <h2><i data-lucide="sliders"></i> Parameters</h2>
+          
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="ci-principal-input">Initial Principal</label>
+            </div>
+            <div class="input-val-container">
+              <span class="input-currency-symbol">$</span>
+              <input type="number" id="ci-principal-input" class="number-input has-symbol" value="10000" min="0" step="100">
+            </div>
+            <input type="range" id="ci-principal-slider" class="slider-control" min="0" max="500000" step="1000" value="10000">
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="ci-monthly-input">Monthly Contribution</label>
+            </div>
+            <div class="input-val-container">
+              <span class="input-currency-symbol">$</span>
+              <input type="number" id="ci-monthly-input" class="number-input has-symbol" value="500" min="0" step="10">
+            </div>
+            <input type="range" id="ci-monthly-slider" class="slider-control" min="0" max="10000" step="100" value="500">
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="ci-rate-input">Annual Interest Rate (%)</label>
+            </div>
+            <div class="input-val-container">
+              <input type="number" id="ci-rate-input" class="number-input" value="8" min="0" max="100" step="0.1">
+            </div>
+            <input type="range" id="ci-rate-slider" class="slider-control" min="0" max="30" step="0.1" value="8">
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="ci-years-input">Time Horizon (Years)</label>
+            </div>
+            <div class="input-val-container">
+              <input type="number" id="ci-years-input" class="number-input" value="20" min="1" max="100" step="1">
+            </div>
+            <input type="range" id="ci-years-slider" class="slider-control" min="1" max="50" step="1" value="20">
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="ci-freq-select">Compounding Frequency</label>
+            </div>
+            <select id="ci-freq-select" class="select-input">
+              <option value="annually">Compounded Annually</option>
+              <option value="semiannually">Compounded Semi-Annually</option>
+              <option value="quarterly">Compounded Quarterly</option>
+              <option value="monthly" selected>Compounded Monthly</option>
+              <option value="daily">Compounded Daily</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Output Analytics Card -->
+        <div class="glass-card output-section">
+          <h2><i data-lucide="line-chart"></i> Growth Projections</h2>
+          
+          <div class="summary-grid">
+            <div class="summary-card accent-wealth">
+              <span class="label">End Balance</span>
+              <span class="value" id="ci-out-balance">$0</span>
+            </div>
+            <div class="summary-card">
+              <span class="label">Initial Principal</span>
+              <span class="value" id="ci-out-principal">$0</span>
+            </div>
+            <div class="summary-card">
+              <span class="label">Contributions</span>
+              <span class="value" id="ci-out-contributions">$0</span>
+            </div>
+            <div class="summary-card accent-indigo">
+              <span class="label">Total Interest</span>
+              <span class="value" id="ci-out-interest">$0</span>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="ci-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Schedule breakdown table -->
+        <div class="glass-card table-section">
+          <div class="table-header-row">
+            <span class="table-title">Annual Balance Schedule</span>
+            <div class="table-actions">
+              <button class="action-btn" id="ci-export-csv">
+                <i data-lucide="download"></i> Export CSV
+              </button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="ci-table">
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Principal ($)</th>
+                  <th>Total Contributions ($)</th>
+                  <th>Interest Earned ($)</th>
+                  <th>End Balance ($)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 2: Loan & Mortgage Amortization -->
+      <section id="loan-panel" class="calculator-panel">
+        <div class="glass-card input-section">
+          <h2><i data-lucide="sliders"></i> Parameters</h2>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="ln-amount-input">Loan / Mortgage Amount</label>
+            </div>
+            <div class="input-val-container">
+              <span class="input-currency-symbol">$</span>
+              <input type="number" id="ln-amount-input" class="number-input has-symbol" value="300000" min="0" step="1000">
+            </div>
+            <input type="range" id="ln-amount-slider" class="slider-control" min="10000" max="1500000" step="5000" value="300000">
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="ln-rate-input">Interest Rate (%)</label>
+            </div>
+            <div class="input-val-container">
+              <input type="number" id="ln-rate-input" class="number-input" value="6.5" min="0" max="100" step="0.05">
+            </div>
+            <input type="range" id="ln-rate-slider" class="slider-control" min="0" max="20" step="0.05" value="6.5">
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="ln-years-input">Loan Term (Years)</label>
+            </div>
+            <div class="input-val-container">
+              <input type="number" id="ln-years-input" class="number-input" value="30" min="1" max="50" step="1">
+            </div>
+            <input type="range" id="ln-years-slider" class="slider-control" min="1" max="40" step="1" value="30">
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="ln-extra-input">Extra Monthly Payment</label>
+            </div>
+            <div class="input-val-container">
+              <span class="input-currency-symbol">$</span>
+              <input type="number" id="ln-extra-input" class="number-input has-symbol" value="200" min="0" step="10">
+            </div>
+            <input type="range" id="ln-extra-slider" class="slider-control" min="0" max="5000" step="50" value="200">
+          </div>
+        </div>
+
+        <div class="glass-card output-section">
+          <h2><i data-lucide="donut-chart"></i> Payment Summary</h2>
+          
+          <div class="summary-grid">
+            <div class="summary-card accent-indigo">
+              <span class="label">Monthly Payment</span>
+              <span class="value" id="ln-out-monthly">$0</span>
+            </div>
+            <div class="summary-card accent-rose">
+              <span class="label">Total Interest Paid</span>
+              <span class="value" id="ln-out-interest">$0</span>
+            </div>
+            <div class="summary-card accent-wealth">
+              <span class="label">Total Paid (Total Cost)</span>
+              <span class="value" id="ln-out-total">$0</span>
+            </div>
+            <div class="summary-card">
+              <span class="label">Payoff Horizon</span>
+              <span class="value" id="ln-out-duration">0 Years</span>
+            </div>
+          </div>
+
+          <div class="info-alert" id="ln-savings-alert">
+            <i data-lucide="sparkles"></i>
+            <div>
+              By paying an extra <strong>$<span id="ln-savings-extra">0</span></strong>/mo, you will save 
+              <strong>$<span id="ln-savings-interest">0</span></strong> in interest and pay off your mortgage 
+              <strong><span id="ln-savings-months">0</span> months (<span id="ln-savings-years">0</span> years)</strong> sooner!
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="ln-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card table-section">
+          <div class="table-header-row">
+            <span class="table-title">Yearly Amortization Schedule</span>
+            <div class="table-actions">
+              <button class="action-btn" id="ln-export-csv">
+                <i data-lucide="download"></i> Export CSV
+              </button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="ln-table">
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Principal Paid ($)</th>
+                  <th>Interest Paid ($)</th>
+                  <th>Extra Payments ($)</th>
+                  <th>Remaining Balance ($)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 3: Retirement & FIRE Calculator -->
+      <section id="retirement-panel" class="calculator-panel">
+        <div class="glass-card input-section">
+          <h2><i data-lucide="sliders"></i> Parameters</h2>
+
+          <div class="input-row-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="input-group">
+              <div class="input-label-row"><label for="ret-age-input">Current Age</label></div>
+              <input type="number" id="ret-age-input" class="number-input" value="30" min="1" max="100">
+            </div>
+            <div class="input-group">
+              <div class="input-label-row"><label for="ret-target-input">Target Age</label></div>
+              <input type="number" id="ret-target-input" class="number-input" value="60" min="1" max="100">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="ret-nw-input">Current Net Worth</label>
+            </div>
+            <div class="input-val-container">
+              <span class="input-currency-symbol">$</span>
+              <input type="number" id="ret-nw-input" class="number-input has-symbol" value="50000" min="0" step="1000">
+            </div>
+            <input type="range" id="ret-nw-slider" class="slider-control" min="0" max="1000000" step="5000" value="50000">
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="ret-savings-input">Annual Net Savings</label>
+            </div>
+            <div class="input-val-container">
+              <span class="input-currency-symbol">$</span>
+              <input type="number" id="ret-savings-input" class="number-input has-symbol" value="12000" min="0" step="500">
+            </div>
+            <input type="range" id="ret-savings-slider" class="slider-control" min="0" max="150000" step="1000" value="12000">
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="ret-spending-input">Annual Retirement Spending</label>
+            </div>
+            <div class="input-val-container">
+              <span class="input-currency-symbol">$</span>
+              <input type="number" id="ret-spending-input" class="number-input has-symbol" value="48000" min="0" step="1000">
+            </div>
+            <input type="range" id="ret-spending-slider" class="slider-control" min="5000" max="300000" step="1000" value="48000">
+          </div>
+
+          <div class="input-row-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="input-group">
+              <div class="input-label-row"><label for="ret-return-input">Return Rate (%)</label></div>
+              <input type="number" id="ret-return-input" class="number-input" value="8" min="0" max="30" step="0.1">
+            </div>
+            <div class="input-group">
+              <div class="input-label-row"><label for="ret-inflation-input">Inflation (%)</label></div>
+              <input type="number" id="ret-inflation-input" class="number-input" value="2.5" min="0" max="20" step="0.1">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="ret-swr-input">Safe Withdrawal Rate (SWR %)</label>
+            </div>
+            <div class="input-val-container">
+              <input type="number" id="ret-swr-input" class="number-input" value="4" min="1" max="10" step="0.1">
+            </div>
+            <input type="range" id="ret-swr-slider" class="slider-control" min="1" max="10" step="0.1" value="4">
+          </div>
+        </div>
+
+        <div class="glass-card output-section">
+          <h2><i data-lucide="shield-check"></i> FIRE Outlook</h2>
+          
+          <div class="summary-grid">
+            <div class="summary-card accent-wealth">
+              <span class="label">Target Nest Egg</span>
+              <span class="value" id="ret-out-target">$0</span>
+            </div>
+            <div class="summary-card accent-indigo">
+              <span class="label">Nest Egg at Retirement</span>
+              <span class="value" id="ret-out-retirement">$0</span>
+            </div>
+            <div class="summary-card">
+              <span class="label">Age Reaching Goal</span>
+              <span class="value" id="ret-out-fireage">N/A</span>
+            </div>
+            <div class="summary-card" id="ret-out-status-card">
+              <span class="label">Sustainability</span>
+              <span class="value" id="ret-out-status">Stable</span>
+            </div>
+          </div>
+
+          <div class="info-alert" id="ret-status-alert">
+            <i data-lucide="info"></i>
+            <span id="ret-status-text">Analysing your retirement details...</span>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="ret-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card table-section">
+          <div class="table-header-row">
+            <span class="table-title">Retirement Timeline Schedule</span>
+            <div class="table-actions">
+              <button class="action-btn" id="ret-export-csv">
+                <i data-lucide="download"></i> Export CSV
+              </button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="ret-table">
+              <thead>
+                <tr>
+                  <th>Age</th>
+                  <th>Phase</th>
+                  <th>Annual Additions ($)</th>
+                  <th>Annual Withdrawals ($)</th>
+                  <th>Projected Net Worth ($)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 4: Investment ROI & CAGR -->
+      <section id="roi-panel" class="calculator-panel">
+        <div class="glass-card input-section">
+          <h2><i data-lucide="sliders"></i> Parameters</h2>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="roi-initial-input">Initial Capital</label>
+            </div>
+            <div class="input-val-container">
+              <span class="input-currency-symbol">$</span>
+              <input type="number" id="roi-initial-input" class="number-input has-symbol" value="10000" min="100" step="100">
+            </div>
+            <input type="range" id="roi-initial-slider" class="slider-control" min="100" max="500000" step="1000" value="10000">
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="roi-final-input">Ending / Target Value</label>
+            </div>
+            <div class="input-val-container">
+              <span class="input-currency-symbol">$</span>
+              <input type="number" id="roi-final-input" class="number-input has-symbol" value="35000" min="100" step="100">
+            </div>
+            <input type="range" id="roi-final-slider" class="slider-control" min="100" max="2000000" step="5000" value="35000">
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="roi-years-input">Duration (Years)</label>
+            </div>
+            <div class="input-val-container">
+              <input type="number" id="roi-years-input" class="number-input" value="10" min="1" max="100" step="1">
+            </div>
+            <input type="range" id="roi-years-slider" class="slider-control" min="1" max="50" step="1" value="10">
+          </div>
+        </div>
+
+        <div class="glass-card output-section">
+          <h2><i data-lucide="award"></i> Growth Statistics</h2>
+          
+          <div class="summary-grid">
+            <div class="summary-card accent-wealth">
+              <span class="label">Total ROI</span>
+              <span class="value" id="roi-out-roi">0%</span>
+            </div>
+            <div class="summary-card accent-indigo">
+              <span class="label">CAGR (Annualized Return)</span>
+              <span class="value" id="roi-out-cagr">0%</span>
+            </div>
+            <div class="summary-card">
+              <span class="label">Absolute Gain</span>
+              <span class="value" id="roi-out-gain">$0</span>
+            </div>
+            <div class="summary-card">
+              <span class="label">Investment Multiplier</span>
+              <span class="value" id="roi-out-multiplier">1.0x</span>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="roi-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card table-section">
+          <div class="table-header-row">
+            <span class="table-title">Annual Growth Projection Table</span>
+            <div class="table-actions">
+              <button class="action-btn" id="roi-export-csv">
+                <i data-lucide="download"></i> Export CSV
+              </button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="roi-table-element">
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Investment Value ($)</th>
+                  <th>Absolute Wealth Gain ($)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 5: Salary & Taxes -->
+      <section id="tax-panel" class="calculator-panel">
+        <div class="glass-card input-section">
+          <h2><i data-lucide="sliders"></i> Income Parameters</h2>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="tax-gross-input">Gross Annual Salary</label>
+            </div>
+            <div class="input-val-container">
+              <span class="input-currency-symbol">$</span>
+              <input type="number" id="tax-gross-input" class="number-input has-symbol" value="95000" min="0" step="500">
+            </div>
+            <input type="range" id="tax-gross-slider" class="slider-control" min="0" max="500000" step="1000" value="95000">
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="tax-deduct-input">Pre-Tax Deductions</label>
+            </div>
+            <div class="input-val-container">
+              <span class="input-currency-symbol">$</span>
+              <input type="number" id="tax-deduct-input" class="number-input has-symbol" value="6500" min="0" step="100">
+            </div>
+            <input type="range" id="tax-deduct-slider" class="slider-control" min="0" max="100000" step="500" value="6500">
+          </div>
+
+          <div class="input-group">
+            <div class="input-label-row">
+              <label for="tax-type-select">Taxation Model</label>
+            </div>
+            <select id="tax-type-select" class="select-input">
+              <option value="progressive" selected>US Federal Single Bracket (Progressive)</option>
+              <option value="flat">Flat Tax System</option>
+            </select>
+          </div>
+
+          <div class="input-group" id="flat-tax-group" style="display: none;">
+            <div class="input-label-row">
+              <label for="tax-flatrate-input">Flat Rate Percentage (%)</label>
+            </div>
+            <div class="input-val-container">
+              <input type="number" id="tax-flatrate-input" class="number-input" value="20" min="0" max="100" step="0.5">
+            </div>
+            <input type="range" id="tax-flatrate-slider" class="slider-control" min="0" max="60" step="0.5" value="20">
+          </div>
+        </div>
+
+        <div class="glass-card output-section">
+          <h2><i data-lucide="credit-card"></i> Pay Breakdown</h2>
+          
+          <div class="summary-grid">
+            <div class="summary-card accent-wealth">
+              <span class="label">Net Annual Pay (Take-Home)</span>
+              <span class="value" id="tax-out-net">$0</span>
+            </div>
+            <div class="summary-card accent-rose">
+              <span class="label">Total Tax Bill</span>
+              <span class="value" id="tax-out-tax">$0</span>
+            </div>
+            <div class="summary-card">
+              <span class="label">Taxable Income</span>
+              <span class="value" id="tax-out-taxable">$0</span>
+            </div>
+            <div class="summary-card accent-warning">
+              <span class="label">Effective Tax Rate</span>
+              <span class="value" id="tax-out-rate">0%</span>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="tax-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Tax detailed breakdowns -->
+        <div class="glass-card table-section" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem;">
+          <div>
+            <div class="table-header-row">
+              <span class="table-title">Pay Frequency Breakdown</span>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table" id="tax-freq-table">
+                <thead>
+                  <tr>
+                    <th>Frequency</th>
+                    <th>Gross ($)</th>
+                    <th>Tax ($)</th>
+                    <th>Net Take-Home ($)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Filled dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="table-header-row">
+              <span class="table-title">Tax Bracket Allocation</span>
+            </div>
+            <div class="tax-bracket-pills" id="tax-brackets-container">
+              <!-- Loaded dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- core calculator logic -->
+  <script src="calculators.js"></script>
+  <!-- UI Logic & Controller -->
+  <script src="app.js"></script>
+</body>
+</html>
